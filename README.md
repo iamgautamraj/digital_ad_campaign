@@ -12,6 +12,7 @@ Analysis of 8,000 customer-level digital marketing records to identify what actu
 - **Campaign type matters a lot.** "Conversion"-type campaigns convert at 93.4% and deliver ~12% more conversions per $1K spent than Awareness campaigns (0.188 vs 0.169 conversions/$1K) — the clearest efficiency gap in the data.
 - **A Random Forest classifier predicting conversion achieves ROC-AUC of 0.80.** The strongest predictors are all behavioral engagement signals — Time on Site, Pages per Visit, Click-Through Rate, Ad Spend, and Previous Purchases — not demographics, channel, or campaign type (both rank in the bottom 2 features by importance).
 - **On-site engagement threshold effect:** customers with above-median Time-on-Site *and* Pages-per-Visit convert at 92.9%, vs 85.9% for less-engaged customers — a 7-point gap driven purely by behavior after the click.
+- **Class imbalance matters more than it looks.** A naive model (same algorithm, no class balancing) hits 88.5% accuracy while only catching 8.5% of non-converters — a common but easy-to-miss trap with imbalanced targets. Using `class_weight="balanced"` lifts recall on non-converters to 39.3% on the same data, a real methodological fix rather than a cosmetic metric change.
 
 ## Recommendations
 
